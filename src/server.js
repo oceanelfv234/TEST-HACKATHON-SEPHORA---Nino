@@ -12,6 +12,16 @@
  * Le parsing (src/xlsx.js + src/parse.js + src/metrics.js) est refait a
  * chaque appel de ces deux routes : il n'y a pas de cache, donc "refresh"
  * reflete toujours l'etat courant des fichiers dans data/.
+ *
+ * Ce module exporte directement un handler `(req, res) => {}` — la
+ * signature native d'une fonction serverless Node sur Vercel — plutot
+ * qu'un http.Server. Le projet Vercel de ce depot a son "Framework Preset"
+ * fige sur "Node.js" (auto-detecte a l'import, non modifiable depuis cette
+ * session) : ce preset deploie ce fichier tel quel comme unique fonction et
+ * ignore vercel.json/api/*.js. Exporter un handler plutot qu'un serveur
+ * demarre est le format que ce preset sait invoquer de maniere fiable ;
+ * en local, `node src/server.js` demarre un vrai http.Server autour du
+ * meme handler.
  */
 
 const http = require('node:http');
@@ -62,7 +72,7 @@ function handleDashboard(req, res) {
   }
 }
 
-const server = http.createServer((req, res) => {
+function requestHandler(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const { pathname } = url;
 
@@ -73,10 +83,15 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET') { res.writeHead(405); res.end('Method not allowed'); return; }
 
   serveStatic(req, res, pathname);
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`Dashboard QA disponible sur http://localhost:${PORT}`);
-});
+// N'ecoute reellement un port qu'en execution locale directe
+// (`node src/server.js`) — sur Vercel, le module est seulement require() et
+// c'est requestHandler qui est invoque par la plateforme.
+if (require.main === module) {
+  http.createServer(requestHandler).listen(PORT, () => {
+    console.log(`Dashboard QA disponible sur http://localhost:${PORT}`);
+  });
+}
 
-module.exports = server;
+module.exports = requestHandler;
