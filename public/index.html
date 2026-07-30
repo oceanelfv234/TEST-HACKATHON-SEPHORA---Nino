@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard capacité QA</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard capacité QA</h1>
+        <p class="subtitle">Disponibilités, congés, charge des sprints et vélocité de l'équipe QA</p>
+        <p class="meta-line">Dernier parsing des fichiers Excel : <span id="generated-at">—</span></p>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Changer de thème">🌙</button>
+        <button id="refresh-btn" class="btn btn-primary" type="button">
+          <svg class="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+          </svg>
+          Actualiser
+        </button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <div id="alerts" class="alerts" role="status" aria-live="polite"></div>
+
+    <div id="stat-grid" class="stat-grid"></div>
+
+    <section class="block">
+      <h2>Capacité vs charge — sprints à venir</h2>
+      <p class="block-sub">Objectif de l'équipe : comparer la capacité disponible (jours ouvrés × allocation × débit historique, congés déduits) à la charge QA planifiée pour les 2 prochains sprints.</p>
+      <div class="card">
+        <div id="chart-capacity"></div>
+      </div>
+    </section>
+
+    <div class="chart-grid">
+      <section class="block">
+        <div class="card">
+          <div class="card-head">
+            <h3>Vélocité historique de l'équipe</h3>
+          </div>
+          <div id="chart-velocity"></div>
+          <p id="velocity-note" class="card-note" style="margin-top:8px;"></p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="card">
+          <div class="card-head">
+            <h3>Charge QA par domaine</h3>
+          </div>
+          <div id="chart-domain"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="card">
+          <div class="card-head">
+            <h3>Charge QA par priorité</h3>
+          </div>
+          <div id="chart-priority"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="card">
+          <div class="card-head">
+            <h3>Détail capacité par testeur et par sprint</h3>
+          </div>
+          <div id="sprint-detail-table" class="data-table-wrap"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="block">
+      <h2>Équipe & disponibilités</h2>
+      <div class="card">
+        <div id="team-table" class="data-table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Demandes de congés</h2>
+      <div class="card">
+        <div id="leaves-table" class="data-table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Sources de données</h2>
+      <div id="sources-list" class="sources-list"></div>
+    </section>
+
+    <footer class="page-footer">
+      Les fichiers Excel sont relus depuis <code>data/</code> à chaque chargement de page et à chaque clic sur « Actualiser ».
+    </footer>
+  </div>
+
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
