@@ -1,0 +1,14 @@
+{
+  "name": "dashboard-capacite-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard de capacite QA (disponibilites, conges, charge des sprints, velocite) genere depuis 4 classeurs Excel.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
