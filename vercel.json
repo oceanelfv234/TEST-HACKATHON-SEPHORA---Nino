@@ -1,7 +1,7 @@
 {
   "outputDirectory": "public",
   "functions": {
-    "api/**/*.js": {
+    "api/*.js": {
       "includeFiles": "data/**"
     }
   }
