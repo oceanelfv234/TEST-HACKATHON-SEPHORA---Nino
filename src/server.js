@@ -17,8 +17,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseAll } = require('./parse');
-const { computeAll } = require('./metrics');
+const { buildPayload } = require('./dashboard');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
@@ -31,16 +30,6 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
-
-function buildPayload() {
-  const { dataset, sources } = parseAll();
-  const metrics = computeAll(dataset);
-  return {
-    generatedAt: new Date().toISOString(),
-    sources,
-    ...metrics,
-  };
-}
 
 function sendJson(res, status, obj) {
   const body = JSON.stringify(obj);

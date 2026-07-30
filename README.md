@@ -41,6 +41,24 @@ npm start
 Puis ouvrir <http://localhost:3000> (le port se change avec la variable
 d'environnement `PORT`).
 
+## Déployer sur Vercel
+
+Le projet est aussi prêt pour Vercel : `vercel.json` sert `public/` en statique
+et déclare `api/dashboard.js` / `api/refresh.js` comme fonctions serverless
+(même logique que les routes locales, via `src/dashboard.js`).
+
+1. Importer le repo GitHub dans [vercel.com/new](https://vercel.com/new)
+   (aucune configuration de build à saisir, tout est dans `vercel.json`).
+2. Déployer.
+
+**Différence importante avec le mode local** : sur Vercel, le système de
+fichiers d'une fonction est en lecture seule et son contenu (dont les 4
+`.xlsx`) est figé au moment du build. Le bouton **Actualiser** y refait bien
+le parsing à chaque clic, mais à partir des fichiers déployés — remplacer un
+fichier dans `data/` sur le poste local n'a d'effet sur le site déployé
+qu'après un nouveau `git push` (qui redéploie automatiquement). En local, en
+revanche, Actualiser reflète un fichier remplacé sur disque sans redéploiement.
+
 ## Choix techniques
 
 - **Serveur** : `node:http` natif, zéro dépendance.
@@ -60,6 +78,9 @@ data/            fichiers Excel sources (remplaçables)
 src/xlsx.js      lecteur XLSX sans dépendance
 src/parse.js     normalisation des 4 classeurs -> enregistrements
 src/metrics.js   calculs métier (capacité, vélocité, alertes...)
-src/server.js    serveur HTTP + API JSON
+src/dashboard.js buildPayload() partagé entre server.js et api/*.js
+src/server.js    serveur HTTP local + API JSON (node:http)
+api/             fonctions serverless Vercel (mêmes routes qu'en local)
+vercel.json      config de déploiement (outputDirectory + includeFiles)
 public/          front-end (HTML, CSS, JS)
 ```
